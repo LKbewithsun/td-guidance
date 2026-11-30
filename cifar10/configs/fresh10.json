@@ -1,0 +1,215 @@
+{
+  "schema_version": "cifar_large_pure_td_fresh10_confirmation_v1",
+  "confirmation": {
+    "arms": [
+      "DirectC10",
+      "HybridCE025",
+      "HybridCE050",
+      "HybridCE100",
+      "PureSingleNetSGTD"
+    ],
+    "seed_slots_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "parent": {
+    "protocol_path": "configs/base.json"
+  },
+  "data": {
+    "split_manifest": "assets/cifar10_split_manifest.json",
+    "split_manifest_sha256": "0c6ec9411313572a1a5acdb8790e602066e5cc261bcbb1e540cadf9f925aa459",
+    "validation_seed": 994401
+  },
+  "seed_slots": {
+    "0": {
+      "model_seed": 990401,
+      "data_order_seed": 991401,
+      "base_pair_seed": 992401,
+      "td_pair_seed": 993401
+    },
+    "1": {
+      "model_seed": 990402,
+      "data_order_seed": 991402,
+      "base_pair_seed": 992402,
+      "td_pair_seed": 993402
+    },
+    "2": {
+      "model_seed": 990403,
+      "data_order_seed": 991403,
+      "base_pair_seed": 992403,
+      "td_pair_seed": 993403
+    },
+    "3": {
+      "model_seed": 990404,
+      "data_order_seed": 991404,
+      "base_pair_seed": 992404,
+      "td_pair_seed": 993404
+    },
+    "4": {
+      "model_seed": 990405,
+      "data_order_seed": 991405,
+      "base_pair_seed": 992405,
+      "td_pair_seed": 993405
+    },
+    "5": {
+      "model_seed": 990406,
+      "data_order_seed": 991406,
+      "base_pair_seed": 992406,
+      "td_pair_seed": 993406
+    },
+    "6": {
+      "model_seed": 990407,
+      "data_order_seed": 991407,
+      "base_pair_seed": 992407,
+      "td_pair_seed": 993407
+    },
+    "7": {
+      "model_seed": 990408,
+      "data_order_seed": 991408,
+      "base_pair_seed": 992408,
+      "td_pair_seed": 993408
+    },
+    "8": {
+      "model_seed": 990409,
+      "data_order_seed": 991409,
+      "base_pair_seed": 992409,
+      "td_pair_seed": 993409
+    },
+    "9": {
+      "model_seed": 990410,
+      "data_order_seed": 991410,
+      "base_pair_seed": 992410,
+      "td_pair_seed": 993410
+    }
+  },
+  "training": {
+    "arms": [
+      "DirectC10",
+      "HybridCE025",
+      "HybridCE050",
+      "HybridCE100",
+      "PureSingleNetSGTD"
+    ],
+    "max_epochs": 200,
+    "updates_per_epoch": 352,
+    "total_updates": 70400,
+    "smoke_epochs": 2,
+    "smoke_total_updates": 704,
+    "fixed_generation_epochs": [
+      20,
+      200
+    ],
+    "batch_size": 128,
+    "num_train_timesteps": 1000,
+    "gap": 10,
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "grad_clip": 1,
+    "optimizer": "AdamW",
+    "warmup_epochs": 5,
+    "schedule_horizon_epochs": 200,
+    "deployment_ema_decay": 0.999,
+    "arm_objectives": {
+      "DirectC10": {
+        "noisy_ce_weight": 1,
+        "boundary_brier_weight": 1,
+        "td_weight": 0
+      },
+      "HybridCE025": {
+        "noisy_ce_weight": 0.25,
+        "boundary_brier_weight": 1,
+        "td_weight": 0.37348472923044074
+      },
+      "HybridCE050": {
+        "noisy_ce_weight": 0.5,
+        "boundary_brier_weight": 1,
+        "td_weight": 0.37348472923044074
+      },
+      "HybridCE100": {
+        "noisy_ce_weight": 1,
+        "boundary_brier_weight": 1,
+        "td_weight": 0.37348472923044074
+      },
+      "PureSingleNetSGTD": {
+        "noisy_ce_weight": 0,
+        "boundary_brier_weight": 1,
+        "td_weight": 0.37348472923044074
+      }
+    },
+    "td_definition": "KL(stopgrad online(cleaner) || online(noisier)) on the same pre-update network and the exact same common base Markov skip pair used by every arm",
+    "time_causal": {
+      "bins": 8,
+      "updates_per_bin": 8800,
+      "smoke_updates_per_bin": 88
+    }
+  },
+  "validation": {
+    "epochs": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      100,
+      105,
+      110,
+      115,
+      120,
+      125,
+      130,
+      135,
+      140,
+      145,
+      150,
+      155,
+      160,
+      165,
+      170,
+      175,
+      180,
+      185,
+      190,
+      195,
+      200
+    ],
+    "smoke_epochs": [
+      0,
+      1,
+      2
+    ]
+  },
+  "validation_bank": {
+    "examples_per_class": 100,
+    "logsnr_bins": 8
+  },
+  "generation": {
+    "sampler": {
+      "num_inference_steps": 250,
+      "guidance_grad_clip": 1
+    }
+  }
+}

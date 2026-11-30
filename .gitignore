@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv*/
+.env*
+/upstream-elf/
+runs/
+data/cifar10/
+data/elf/
+# run outputs
+2d/results/
+cifar10/cache/
+compas/data/datasets/
+compas/diffusion_training/
+compas/standard_regression/
+compas/generated_molecules/
+compas/results/
+*.pt
+*.pth
+*.pkl
+*.npz

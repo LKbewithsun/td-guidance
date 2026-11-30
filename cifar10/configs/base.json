@@ -1,0 +1,36 @@
+{
+  "schema_version": "td_guidance_cifar10_base_v1",
+  "description": "Guidance-classifier architecture, CIFAR-10 training-file checksums and the frozen pretrained DDPM generator shared by all CIFAR-10 runs.",
+  "model": {
+    "architecture": "adm_encoder_unet32",
+    "num_classes": 10,
+    "parameter_count": 10206922,
+    "time_conditioning": "shared_timestep_mlp_injected_into_every_resblock",
+    "precision": "fp32",
+    "init_source": "random"
+  },
+  "data": {
+    "dataset_files_sha256": {
+      "cifar-10-batches-py/batches.meta": "f962466ef690d46b226450fb9aadc74ba4bc64a76aa526b5827fe4bc5c7125cb",
+      "cifar-10-batches-py/data_batch_1": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd",
+      "cifar-10-batches-py/data_batch_2": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8",
+      "cifar-10-batches-py/data_batch_3": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9",
+      "cifar-10-batches-py/data_batch_4": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b",
+      "cifar-10-batches-py/data_batch_5": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154"
+    },
+    "split_manifest": "assets/cifar10_split_manifest.json",
+    "split_file_sha256": "0c6ec9411313572a1a5acdb8790e602066e5cc261bcbb1e540cadf9f925aa459"
+  },
+  "generation": {
+    "generator": {
+      "model_id": "google/ddpm-cifar10-32",
+      "assets_sha256": {
+        "config.json": "49579448cd5728fb83f14186de12464eee143d2f5dccb11b8e13744d712eae9d",
+        "diffusion_pytorch_model.safetensors": "1558dbe3fb093b0857d473e376b711eeda1b186c557be5e85b3a56300cd49f0f",
+        "scheduler_config.json": "da5d9d26605d2aab854e8f2f2b26d3a407618de17b948bdb7d3846fb0561c7d3"
+      },
+      "joint_training": false,
+      "revision": "267b167dc01f0e4e61923ea244e8b988f84deb80"
+    }
+  }
+}

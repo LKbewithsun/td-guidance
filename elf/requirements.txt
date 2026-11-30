@@ -1,0 +1,10 @@
+# Install the upstream ELF requirements first (see README), then these.
+# Versions of the environment that produced the paper's ELF numbers (Python 3.11).
+torch==2.7.1
+numpy==1.26.4
+transformers==4.44.2
+tokenizers==0.19.1
+sentencepiece==0.2.0
+huggingface_hub==0.36.2
+pyarrow==19.0.1
+PyYAML>=6.0.1
